@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Individuella rapporten, lägg till i sista commiten sen
+individuell_rapport.md
