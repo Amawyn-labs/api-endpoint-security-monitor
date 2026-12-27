@@ -1,0 +1,12 @@
+[
+    {
+        "hostname": "Server01",
+        "antivirus_enabled": true,
+        "critical_patch_pending_days": 6
+    },
+    {
+        "hostname": "Client01",
+        "antivirus_enabled": false,
+        "critical_patch_pending_days": 2
+    }
+]
