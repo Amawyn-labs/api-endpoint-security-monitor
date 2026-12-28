@@ -1,9 +1,6 @@
 import requests
 
-
 # Datainhämtning och hantering av API-relaterade fel
-
-url = "http://127.0.0.1:8000/endpoints.json"
 
 def collect_security_information(url):
     try:
@@ -12,8 +9,8 @@ def collect_security_information(url):
         security_information = response.json()
 
     except requests.exceptions.Timeout as error:
-            print(f"Connection timed out: {error}")
-            return None
+        print(f"Connection timed out: {error}")
+        return None
     
     except requests.exceptions.ConnectionError as error:
         print(f"Connection Error: {error}")
@@ -28,37 +25,3 @@ def collect_security_information(url):
         return None
          
     return security_information
-    
-
-# För att kontrollera om informationen innehåller tom lista eller none
-    
-
-result = collect_security_information(url)
-
-if result is None:
-    print("Security analysis aborted.")
-
-else:
-    print("Analysis commenced.")
-
-
-print(result)
-
-
-
-
-    
-
-
-# Övergripande datastruktur och enhetens identitet
-#def security_information_validation():
-
-
-
-# Kollar fältet antivirus_enabled
-#def antivirus_status_check():
-
-
-
-# Kollar fältet critical_patch_pending_days
-#def patch_pending_check():
