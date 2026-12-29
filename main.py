@@ -5,29 +5,38 @@ import config_loader
 # ctrl + c
 
 def main():
-    # Läs in inställningar från config  
-    config_data = config_loader.load_config()
+    # Läs in regler från config  
+    config_rules = config_loader.load_config()
 
-    # Kontrollera om filen kunde läsas in
-    if config_data is None:
+    # Kontrollera om configfilen kunde läsas in
+    if config_rules is None:
         print("Configuration loading failed.")
         return
 
-    # Kontrollera om konfigurationerna är giltiga
-    if not config_loader.validate_config(config_data):
+    # Kontrollera om configreglerna är giltiga
+    if not config_loader.validate_config(config_rules):
         print("Invalid configuration.")
         return
     
-    # Tilldela värdet från configdatan till en variabel
-    url = config_data["api_url"]
+    # Tilldela url-värdet från configdatan till en variabel
+    url = config_rules["api_url"]
 
     # Läs in säkerhetsdatan och spara i en variabel
-    result = api_client.collect_security_information(url)
+    security_information = api_client.collect_security_information(url)
 
     # Kontrollera om datainsamlingen misslyckades.
-    if result is None:
-        print("Security analysis aborted.")
+    if security_information is None:
+        print("Collection of security information failed.")
         return
+
+    validated_security_information = api_client.validate_security_information(security_information)
+
+    if validated_security_information is None:
+        print("Security data validation failed.")
+        return
+
+    valid_endpoints, invalid_endpoints = validated_security_information
+
     
     print("Analysis commenced.")
     

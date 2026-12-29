@@ -25,3 +25,32 @@ def collect_security_information(url):
         return None
          
     return security_information
+
+# Kontrollera att inhämtad data är en lista
+def validate_security_information(security_information):
+    if not isinstance(security_information, list):
+        print("Invalid data: Expected a list.")
+        return None
+
+    # Skapa två listor för att separera giltiga och ogiltiga data
+    valid_endpoints = []
+
+    invalid_endpoints = []
+
+    # Kontrollera att varje post är en dictionary
+    for endpoint in security_information:
+        if not isinstance(endpoint, dict):
+            invalid_endpoints.append(endpoint)
+            continue
+
+        # Kontrollera att värdet för nyckeln hostname är en sträng och inte tom.
+        hostname = endpoint.get("hostname")
+        if not isinstance(hostname, str) or hostname == "":
+            invalid_endpoints.append(endpoint)
+            continue
+       
+        valid_endpoints.append(endpoint)
+
+    return valid_endpoints, invalid_endpoints
+
+
