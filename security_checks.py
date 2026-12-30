@@ -18,12 +18,12 @@ def check_antivirus_status(endpoint):
         return antivirus_status, reason
 
     if not endpoint["antivirus_enabled"]:
-        antivirus_status = "FAIL"
+        antivirus_status = "Fail"
         reason = "Antivirus is disabled."
         return antivirus_status, reason
     
     else:
-        antivirus_status = "PASS"
+        antivirus_status = "Pass"
         reason = "Antivirus is enabled."
         return antivirus_status, reason
 
@@ -63,8 +63,3 @@ def check_patch_status(endpoint, threshold):
         return critical_patch_status, reason
    
 
-endpoint = {"critical_patch_pending_days": None}
-threshold = 3
-
-result = check_patch_status(endpoint, threshold)
-print(result)

@@ -1,5 +1,6 @@
 import api_client
 import config_loader
+import security_checks
     
 # python -m http.server 8000 --bind 127.0.0.1 --directory api_data
 # ctrl + c
@@ -39,7 +40,32 @@ def main():
 
     
     print("Analysis commenced.")
-    
+
+    threshold = config_rules["critical_patch_threshold"]
+
+    results = []
+
+
+    for endpoint in valid_endpoints:
+        
+        antivirus_status, antivirus_reason = security_checks.check_antivirus_status(endpoint)
+        antivirus_check_result = {}
+        antivirus_check_result["hostname"] = endpoint.get("hostname")
+        antivirus_check_result["check"] = "Antivirus_status"
+        antivirus_check_result["status"] = antivirus_status
+        antivirus_check_result["reason"] = antivirus_reason
+
+        results.append(antivirus_check_result)
+        
+        patch_status, patch_reason = security_checks.check_patch_status(endpoint, threshold)
+        patch_check_result = {}
+        patch_check_result["hostname"] = endpoint.get("hostname")
+        patch_check_result["check"] = "Patch_status"
+        patch_check_result["status"] = patch_status
+        patch_check_result["reason"] = patch_reason
+
+        results.append(patch_check_result)
+
 
 main()
 
