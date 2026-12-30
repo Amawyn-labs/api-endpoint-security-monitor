@@ -3,6 +3,12 @@ __pycache__/
 *.pyc
 .env
 
+.vscode/
+.idea/
+
+Thumbs.db
+desktop.ini
+
 # Individuella rapporten, lägg till i sista commiten sen
 individuell_rapport.md
 
