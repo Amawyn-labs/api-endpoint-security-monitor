@@ -2,9 +2,7 @@ import api_client
 import config_loader
 import security_checks
     
-# python -m http.server 8000 --bind 127.0.0.1 --directory api_data
-# ctrl + c
-
+# Styr programflödet
 def main():
     # Läs in regler från config  
     config_rules = config_loader.load_config()
@@ -38,16 +36,13 @@ def main():
 
     valid_endpoints, invalid_endpoints = validated_security_information
 
-    
-    print("Analysis commenced.")
 
-    # Spara gränsvärdet
+    # Spara gränsvärdet från konfigfilen
     threshold = config_rules["critical_patch_threshold"]
 
     check_results = []
 
     for endpoint in valid_endpoints:
-        
         antivirus_status, antivirus_reason = security_checks.check_antivirus_status(endpoint)
         antivirus_check_result = {}
         antivirus_check_result["hostname"] = endpoint.get("hostname")
@@ -138,30 +133,10 @@ def findings_report(valid_endpoints, invalid_endpoints, check_results):
     print("EXCLUDED ENDPOINTS")
 
     if invalid_endpoints:
-        print(invalid_endpoints)
+        for invalid_endpoint in invalid_endpoints:
+            print(invalid_endpoint)
 
     else:
         print("No endpoints excluded.")
 
-
 main()
-
-
-
-
-
-    
-
-
-# Övergripande datastruktur och enhetens identitet
-#def security_information_validation():
-
-
-
-# Kollar fältet antivirus_enabled
-#def antivirus_status_check():
-
-
-
-# Kollar fältet critical_patch_pending_days
-#def patch_pending_check():

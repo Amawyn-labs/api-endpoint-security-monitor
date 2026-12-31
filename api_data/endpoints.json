@@ -1,12 +1,49 @@
 [
     {
-        "hostname": "Server01",
+        "hostname": "Client01",
         "antivirus_enabled": true,
-        "critical_patch_pending_days": 6
+        "critical_patch_pending_days": 0
     },
     {
-        "hostname": "Client01",
+        "hostname": "Client02",
+        "antivirus_enabled": false,
+        "critical_patch_pending_days": 3
+    },
+    {
+        "hostname": "Client03",
+        "antivirus_enabled": null,
+        "critical_patch_pending_days": 2
+    },
+    {
+        "hostname": "Client04",
+        "antivirus_enabled": true,
+        "critical_patch_pending_days": null
+    },
+    {
+        "hostname": "Client05",
+        "antivirus_enabled": "false",
+        "critical_patch_pending_days": -1
+    },
+    {
+        "hostname": "Client06",
+        "critical_patch_pending_days": 4
+    },
+    {
+        "hostname": "Client07",
+        "antivirus_enabled": true
+    },
+    {
+        "hostname": "Client08",
+        "antivirus_enabled": true,
+        "critical_patch_pending_days": true
+    },
+    {
+        "hostname": "",
         "antivirus_enabled": false,
         "critical_patch_pending_days": 2
+    },
+    {
+        "antivirus_enabled": false,
+        "critical_patch_pending_days": 5
     }
 ]
