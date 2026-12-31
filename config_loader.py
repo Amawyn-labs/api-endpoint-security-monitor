@@ -16,7 +16,6 @@ def load_config():
     return config_data
 
 
-
 def validate_config(config_data):
     if not isinstance(config_data, dict):
         print("Invalid configuration: Expected a dictionary.")
@@ -46,7 +45,6 @@ def validate_config(config_data):
     if config_data["critical_patch_threshold"] <= 0:
         print("critical_patch_threshold must be greater than 0.")
         return False
-
-    
+ 
     return True
 
